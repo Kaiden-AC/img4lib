@@ -123,7 +123,8 @@ CC = clang
 CFLAGS += -DUSE_COMMONCRYPTO
 LDLIBS += -framework Security -framework CoreFoundation
 else
-CFLAGS += -Wno-deprecated-declarations
+CFLAGS += -Wno-deprecated-declarations -I/opt/homebrew/include
+LDFLAGS += -L/opt/homebrew/lib
 LDLIBS += -lcrypto
 endif
 endif

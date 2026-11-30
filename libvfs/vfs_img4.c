@@ -2028,7 +2028,7 @@ dovalidate(struct file_ops_img4 *fd, const char *args)
     rv = validate(img4, fd->type, args);
 #if !defined(USE_CORECRYPTO) && !defined(USE_COMMONCRYPTO)
     EVP_cleanup();
-    ERR_remove_state(0);
+    ERR_clear_error();
     CRYPTO_cleanup_all_ex_data();
 #endif
 
